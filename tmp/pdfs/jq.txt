@@ -1,0 +1,1077 @@
+ILLUSTRATED IMPLEMENTATION BRIEF
+JUNGLE QUEST
+THE HEART OF THE WILDERNESS
+OpenAI Codex edition
+Complete campaign overhaul • physically believable traversal • cinematic adventure •
+testable delivery
+12
+STAGES
+36
+MISSIONS
+4
+ENDINGS
+24
+ART PANELS
+Standalone master prompt for upgrading the existing game. Generated concept art sets the visual direction; it is
+not evidence of an implemented game or production-ready 3D assets.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+AGENT INSTRUCTION
+02 / 32
+READ THIS FIRST
+Master instruction to the
+development agent
+Implement the existing project, do not create a disconnected demo.
+Role and scope
+Act as a senior narrative designer, gameplay engineer, technical artist, animation/physics programmer,
+audio designer and QA engineer. Read this entire illustrated brief. Upgrade the existing Jungle Quest
+repository; do not merely write advice, story, screenshots or an isolated prototype. Keep the existing
+playable baseline and data when possible.
+Source of truth
+Inspect repository structure, package.json, README, STORY.md, scenes, controller, AI, assets, audio, save
+schema and available tests. The 12-stage / 36-mission campaign in this brief supersedes the earlier 8-stage
+progression. Retain Maya Sen, Leena Varma, Rourke Vale, Pico, Shadow, Kestrel Reach, Rain Engine, three
+Seeds, eight murals and five tools.
+Visual quality and IP
+Build original or verified licensed assets; use the embedded images as concept targets for scale,
+atmosphere, composition and physical believability, not assets to trace or copy. Use Far Cry / Tomb Raider /
+Uncharted / Red Dead Redemption only as broad quality benchmarks. No exact franchise characters, maps,
+artwork, UI, music or assets.
+Implementation strategy
+Build an end-to-end vertical slice first (cage rescue + anchored swing + believable rockfall + transition +
+SQLite). Then implement each stage in order with actual assets, interaction, sound and checkpoints; keep
+builds runnable. Do not stop at the plan or after a single stage unless truly blocked.
+Codex-specific execution
+Run in the existing repository. Read AGENTS.md and local instructions before edits; inspect git status and
+baseline build/tests, preserve uncommitted user changes. Create a tracked implementation plan and test
+matrix; modify actual files in small coherent changes. Use the available shell, browser and inspection tools.
+Save code, screenshots, tests and evidence in repo; review git diff. Do not reset, delete or overwrite user
+work. Continue until acceptance is met or a real blocker requires input.
+Completion rule
+Do not claim AAA-level graphics, implemented features, FPS or test passes without evidence. Report actual
+build commands, test results, missing assets, licensing and known limitations. If blocked, deliver the best
+runnable checkpoint and exact next actions.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+NARRATIVE AND DEPENDENCY
+03 / 32
+CAMPAIGN ROADMAP
+One story, twelve connected locations
+Kestrel Reach was protected by the Keepers and their ancient Rain Engine. Three Heart Seeds regulate
+its living water system: Root sustains vegetation, Flame drives the mechanism, Sky governs rain and
+wind. Rourke funds Leena’s research to monopolize the Engine, removes the Seeds and captures
+wildlife. Leena recovers and hides the Seeds before Rourke imprisons her. Maya, her map-maker
+protégé, crash-lands after receiving a warning: “Follow the river. Don’t let him wake the Heart.” Finding
+her mentor becomes a fight to save the island.
+Maya Sen — Young adult South Asian explorer; grows from survivor to guardian.
+Dr. Leena Varma — Mentor; faces her complicity and helps interpret Keeper clues.
+Rourke Vale — Controlling expedition leader; seeks monopoly, not random cruelty.
+Pico and Shadow — Monkey companion warns and reveals; wild jaguar’s trust depends on cub rescue.
+01
+Broken Shore
+02
+The Green Wall
+03
+The Prison of Beasts
+04
+The Drowned Village
+05
+The Backward River
+06
+The Devil's Pass
+07
+Rootstone Caves
+08
+Jaguar Territory
+09
+The Sky Sanctuary
+10
+Rourke's Stronghold
+11
+The Ember Temple
+12
+The Heart of the Island
+Progression: Knife → torch → sling → grapple → spear. Root in stage 7; Sky in 9; Rourke steals both in
+10; Flame in 11; recover all in 12. Eight murals in stages 1, 2, 4, 5, 7, 8, 10, 12. Rescues, clues and
+restoration flags persist and influence later scenes.
+Difficulty curve: survival → tracking/AI → evacuation → underwater puzzle → river/bridge → high-altitude
+traversal → escape → trust/rescue → wind puzzle → stealth/escort → tool synthesis → multi-phase finale.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+VISUAL REGRESSION BASELINE
+04 / 32
+BEFORE / TARGET
+Fix the existing quality failures
+Use the screenshot as a concrete audit input. Do not confuse low-quality rendering with completion.
+Current: user-provided screenshot
+Target: illustrative cage concept
+Cages
+Complete enclosure, real doors/hinges/locks, animal-sized geometry, weathered steel, containment
+colliders and visible escape; not crossed sticks.
+Cliffs and ropes
+Actual rock face, real handholds and visible anchor; physically constrained motion and contact-aware
+poses. No hanging in an empty scene.
+Falling stones
+Build a visible fractured cliff or loose boulder first. Warning, detachment, gravity and terrain impact;
+offer cover, safe route or existing deflector.
+Quality gate
+Inspect every stage in real browser, at normal gameplay distance and close range. Screenshot and
+record video. Generated illustrations are not gameplay captures and are visual goals, not proof that
+physics works.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 1
+05 / 32
+STAGE 01  /  MISSIONS 01–03
+Broken Shore
+Storm survival | coast, wreck, cliff
+Story purpose
+Maya survives a wreck while following Leena's
+interrupted radio message. A waterfall flowing
+uphill establishes the island's unnatural water
+cycle.
+Unlock / state Knife; bandage; radio; no invented
+tools.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+01
+Against the Storm
+Escape the tilted cabin by climbing the actual deck structure, swim through breaking waves,
+reach shore and bandage injuries. Use a sheltered route if stamina is low.
+Done: Escape zone reached; injury treatment recorded.
+02
+What Remains
+Recover knife from the wreck, cut visible cargo ropes, retrieve Leena's backpack and fit the
+spare radio battery. Avoid a territorial snake and a cliff-edge collapse by noticing warnings.
+Done: Knife and map acquired; radio repaired.
+03
+The Signal
+Find beacon fuel, climb marked coastal holds, ignite the beacon; look toward the flare answering
+from inland.
+Done: Beacon lit, survey camp bearing recorded.
+Checkpoint: Coastal shelter before cliff; autosave after beacon. Discovery: Sea cave behind the tide
+line: Mural 1 (a leaf over a spiral).
+VOICED CINEMATIC → NEXT LOCATION
+Radio: 'Maya, the river is climbing...'; flare illuminates forest canopy. Show her following the bearing to
+the forest entrance at dawn. Next objective: find the survey post.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 2
+06 / 32
+STAGE 02  /  MISSIONS 04–06
+The Green Wall
+Rainforest tracking | dusk and night
+Story purpose
+The abandoned research trail leads into a
+disturbed wolf territory. Maya realizes the
+animals are fleeing the flood, not mindless
+enemies.
+Unlock / state Torch unlock; first companion
+assistance.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+04
+Into the Unknown
+Track boot prints, flagging tape and damaged survey gear. Choose the muddy trail or dry root
+path; restore the survey lens and record Leena's warning.
+Done: Survey post located; camp route available.
+05
+Eyes in the Darkness
+Craft torch from wood, cloth and resin; follow audio cues, avoid a pack's warning perimeter, use
+torch or retreat into the stone shelter. Keep fuel and stamina in reserve.
+Done: Reach refuge alive; wolf encounter resolved without forced kill.
+06
+A Friend in the Forest
+Locate Pico's cries; support the suspended net from a grounded platform, cut its tether with
+knife and open the net. Let the frightened monkey recover, then follow him to a ridge.
+Done: Pico safe; companion warning flag set.
+Checkpoint: Survey station, then ridge refuge. Discovery: Hollow tree accessible after Pico reveals the
+trail: Mural 2.
+VOICED CINEMATIC → NEXT LOCATION
+Pico points toward floodlights and cage sounds. Maya sees a detention compound; she chooses to
+investigate rather than abandon animals. Next objective: observe the compound.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 3
+07 / 32
+STAGE 03  /  MISSIONS 07–09
+The Prison of Beasts
+Wildlife rescue | detention camp
+Story purpose
+Rourke's expedition is transporting animals
+through the island. Rescue is an evacuation
+puzzle, not an E-key collection quest.
+Unlock / state Cage state persists, three named
+core rescues count.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+07
+Silent Entry
+Observe the compound from a ridge; identify guard behaviour, lighting and animal exits. Enter
+through a safe service path or use stealth distractions; secure the rescue corridor.
+Done: Access obtained; alarm state and safe exit recorded.
+08
+The Captives
+Inspect three enclosures: deer sliding gate, bird aviary latch, monkey transport crate. Obtain the
+appropriate key or operate an existing lever; treat injury via abstract rescue animation and keep
+escape lane clear.
+Done: Three core animals reach marked safe refuge; optional animals tracked independently.
+09
+The Great Escape
+Open the main evacuation gate, move a fallen branch using the available mechanism, guide
+remaining animals before rising water blocks access. Retrieve the transport ledger before
+leaving.
+Done: Core rescues safe; ledger confirms village and survey route.
+Checkpoint: Ridge hideout before entry; forest rescue shelter. Discovery: No mural; rescue records and
+ledger are the discoveries.
+VOICED CINEMATIC → NEXT LOCATION
+Metal gate closes behind surviving captives. Ledger map shows the flooded village as a transport stop.
+Maya radios: 'They're not just collecting relics.' Follow the ridge road to village.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 4
+08 / 32
+STAGE 04  /  MISSIONS 10–12
+The Drowned Village
+Flooded settlement | abandoned stilt houses
+Story purpose
+The island once lived in harmony with the Engine.
+The village explains the Keepers and supplies the
+final puzzle language.
+Unlock / state Sling; Keeper verse; restoration
+action VILLAGE_GATE.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+10
+Echoes of the Past
+Search three distinct buildings via planks and roof routes. Retrieve Leena's notes, a child's
+Engine drawing and a damaged logbook; escape the healer's weakened floor using a visible
+ledge.
+Done: Village narrative clues recorded.
+11
+Beneath the Water
+Enter submerged passage only after locating air pockets on its map. Manage breath, clear loose
+debris and surface at marked chambers; recover a gate crank.
+Done: Crank obtained; submerged route cleared.
+12
+The Keeper's Memory
+Craft sling; knock a fruit down to lure monkeys away from the well handle. Fit handle, use water
+levers and read Leaf-River-Sky verse. Drain the lower path.
+Done: Sling and verse unlocked; river exit physically opens.
+Checkpoint: Village shrine before diving; autosave after gate. Discovery: Chief's house upper platform:
+Mural 3.
+VOICED CINEMATIC → NEXT LOCATION
+Animated memory of Keepers directing water. A newly opened channel points to Rootstone Caves via
+the Backward River. Maya launches toward the real downstream exit.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 5
+09 / 32
+STAGE 05  /  MISSIONS 13–15
+The Backward River
+River expedition | gorge and waterfalls
+Story purpose
+The river fights its own gradient. Maya must
+survive currents and reach a blocked mountain
+trail.
+Unlock / state Grapple unlock; raft, river physics.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+13
+Build to Survive
+Collect suitable raft components near an existing broken raft; repair a visible lash, fit steering
+pole and inspect flotation. No material grind or instant raft spawning.
+Done: Raft assembled and buoyancy enabled.
+14
+River of Teeth
+Steer along visible currents, avoid rock shelves and whirlpools, react to crocodile ripples. Reach
+the repair eddy if damaged; choose sheltered side channel if necessary.
+Done: Land at broken bridge camp; raft state persisted.
+15
+The Broken Crossing
+Retrieve grapple from abandoned climbing kit BEFORE using it. Attach to visible load-rated
+fictional anchor, cross damaged suspension bridge by plank route or swing to ledge; survive or
+avoid rockfall.
+Done: Grapple unlocked; opposite bank reached.
+Checkpoint: Riverbank before launch; opposite bank at climbing kit station. Discovery: Under the
+bridge, accessible from a safe lower ledge: Mural 4.
+VOICED CINEMATIC → NEXT LOCATION
+Camera tracks Maya from the riverbank to ancient cable towers on the cliff. Leena's recorded note
+explains the upper access route; debris has blocked the lower trail.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 6
+10 / 32
+STAGE 06  /  MISSIONS 16–18
+The Devil's Pass
+Mountain survival | wind and fractured slopes
+Story purpose
+The mountain is collapsing because the Engine's
+water channels are forcing water into fractures.
+Maya needs the old transport line.
+Unlock / state RESTORE_DEFLECTOR; climb,
+swing, ride.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+16
+Above the Clouds
+Traverse actual rock holds and sheltered ledges. Use grapple only at visible marked anchors;
+pause on ledges when stamina or wind makes climbing unsafe.
+Done: Reach mountain refuge; route exploration saved.
+17
+Falling Mountain
+Watch dust and cracking at the cliff source. Use cover, an optional tunnel, or operate an existing
+Keeper deflector to redirect future smaller debris. Never stop an airborne giant boulder by hand.
+Done: Cliff passage cleared; optional deflector restored.
+18
+The Last Cable
+Inspect cable-car towers, replace existing missing mechanical components, release brake only
+when the cabin is secured; ride across the gorge with UI recovery options.
+Done: Cable car reaches cave platform.
+Checkpoint: Mountain refuge before hazard; cave platform checkpoint. Discovery: No mural; optional
+deflector restoration.
+VOICED CINEMATIC → NEXT LOCATION
+Rockfall subsides and the car docks. Green light pulses from a real opening in the cliff. Maya steps from
+the car into Rootstone entrance; next goal: recover Root Seed.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 7
+11 / 32
+STAGE 07  /  MISSIONS 19–21
+Rootstone Caves
+Cavern puzzle | underground lake
+Story purpose
+Root Seed reawakens the forest, but removing it
+destabilizes the old containment chamber.
+Unlock / state Root Seed, spear; escape state.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+19
+Into the Abyss
+Descend using an anchored rope; keep torch dry, use sheltered braziers and route around
+spiders and bat roost. Read three water channel symbols.
+Done: Reach ancient wheel chamber with torch or safe relight route.
+20
+The Living Mechanism
+Redirect channels to turn the wheel; read actual gate position indicators. Acquire the spear from
+Keeper guardian and use its scripted mechanical socket to hold a gate open.
+Done: Spear unlocked; safe gate latched.
+21
+Heart of the Forest
+Recover Root Seed with animation; rising water triggers an escape using physical ledges,
+alternate swim section and warned debris. Reach an exit before water fills the lowest chamber.
+Done: Root Seed and exit recorded; cave remains changed.
+Checkpoint: Keeper shrine before mechanism; exit pool after escape. Discovery: Behind the cave
+waterfall via side pool: Mural 5.
+VOICED CINEMATIC → NEXT LOCATION
+Roots and leaves revive above the exit. Rourke intercepts Maya's radio; cut to hunters travelling
+toward jaguar cliffs. Maya follows the trail to secure the next Seed.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 8
+12 / 32
+STAGE 08  /  MISSIONS 22–24
+Jaguar Territory
+Predator territory | rescue and trust
+Story purpose
+Shadow's threatening behaviour has a cause: her
+cub is trapped. Maya learns to respect wildlife
+rather than fight every encounter.
+Unlock / state Core cub rescue; conditional
+Shadow help.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+22
+The Silent Hunter
+Read paw prints, rustling vegetation and growls. Back away or use cover and a defensive dodge;
+evade two readable attacks if the territorial route is entered.
+Done: Reach evidence area without requiring a kill.
+23
+A Mother's Cry
+Find the transport tag and cub calls near an occupied hunter camp. Establish safe corridor and
+locate the cage key or fictional Keeper release linkage.
+Done: Cub identified; secure route marked.
+24
+Trust of the Wild
+Open reinforced door with hinge animation, retreat to a safe viewing point and allow cub to
+leave. Shadow reunites with cub in a natural animated scene; if blocked, clear route rather than
+teleport.
+Done: Cub reaches refuge; Shadow trust flag set.
+Checkpoint: Hidden sanctuary before rescue; camp exit save. Discovery: High ledge above rendezvous
+grove: Mural 6.
+VOICED CINEMATIC → NEXT LOCATION
+Shadow and cub disappear into forest, leaving Maya unharmed. Recovered map marks Sky Sanctuary;
+Pico points toward the visible mountain path.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 9
+13 / 32
+STAGE 09  /  MISSIONS 25–27
+The Sky Sanctuary
+High-altitude temple | wind and mechanisms
+Story purpose
+The Sky Seed is guarded by wind-driven
+mechanisms, not arbitrary invisible triggers.
+Unlock / state Sky Seed; RESTORE_VENT; zipline.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+25
+Stairway to Heaven
+Climb ruined stairs and a believable rope bridge; shelter during wind gusts; use marked grapple
+anchor to reach intact ledge.
+Done: Summit reached.
+26
+The Winds of Time
+Align three mirrors and wind vanes using temple carvings and visible beam paths. Restore
+damaged vent mechanism as optional conservation action.
+Done: Sanctuary gate opens; optional wind restoration saved.
+27
+Heart of the Sky
+Recover Sky Seed; avoid approaching guards by using a two-anchor zipline or detour path. Land
+on supported platform and regain control.
+Done: Sky Seed recovered; stronghold location received.
+Checkpoint: Sky shrine before mirrors; descent platform. Discovery: No mural; optional wind vent
+restoration.
+VOICED CINEMATIC → NEXT LOCATION
+Leena's live call interrupts the descent: 'I can see the river through the bars.' Camera reveals the
+stronghold below; Maya maps its approach.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 10
+14 / 32
+STAGE 10  /  MISSIONS 28–30
+Rourke's Stronghold
+Compound infiltration | mentor and evacuation
+Story purpose
+Leena confesses she trusted Rourke's funding
+and hid the Seeds when she learned the truth.
+Maya can challenge or forgive her without
+blocking progress.
+Unlock / state Core rescues; Leena; Seeds
+ownership updated.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+28
+Behind Enemy Lines
+Observe the compound and choose a route through an existing service entrance or over a
+grounded climbing structure. Use environmental distractions and avoid or evade guards.
+Done: Reach research wing; alarm state recorded.
+29
+The Truth About Leena
+Unlock Leena's room, cut restraints and bandage injury in animation. Recover research records;
+dialogue choice affects epilogue lines.
+Done: Leena freed; evidence acquired; dialogue choice saved.
+30
+No One Left Behind
+Evacuate two additional core captive animals and escort Leena to a protected path. Rourke
+confronts Maya at a choke point and steals Root and Sky during a clearly animated,
+non-avoidable narrative event.
+Done: Leena and animals safe; ownership of two Seeds transferred to Rourke once.
+Checkpoint: Resistance hideout before infiltration; exit checkpoint. Discovery: Leena's cell: Mural 7.
+VOICED CINEMATIC → NEXT LOCATION
+Rourke's transport heads toward Ember Temple. Leena recognizes a shortcut through old geothermal
+channels; both agree to stop the Engine.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 11
+15 / 32
+STAGE 11  /  MISSIONS 31–33
+The Ember Temple
+Volcanic temple | smoke and fire
+Story purpose
+Maya needs Flame Seed before the Engine
+becomes fully active. Previously collected clues
+now have practical value.
+Unlock / state Flame Seed; RESTORE_COOLING.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+31
+Trial by Fire
+Time warned heat vents and climb safe platforms; manage torch and stamina. Use alternative
+sheltered passage when heat closes main walkway.
+Done: Reach Keeper trial chamber.
+32
+The Keeper's Trial
+Use all five tools on grounded mechanisms: cut binding, light braziers, sling target, grapple
+across real gap, spear in Keeper socket. Use Leaf-River-Sky verse and sun carving; provide
+journal hints.
+Done: Trial complete; flame vault opens.
+33
+Heart of the Flame
+Recover Flame Seed; optional cooling channel restores part of the ecosystem. Rourke's partial
+activation causes a quake; escape to lower passage.
+Done: Flame Seed acquired; Engine emergency state set.
+Checkpoint: Final sanctuary before trials; Engine entrance. Discovery: No mural; optional cooling
+restoration.
+VOICED CINEMATIC → NEXT LOCATION
+Show village, gorge, and rescued animals reacting to rising water. Leena explains the Engine chamber
+below; the final descent begins.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CAMPAIGN / STAGE 12
+16 / 32
+STAGE 12  /  MISSIONS 34–36
+The Heart of the Island
+Hydraulic chamber | final confrontation
+Story purpose
+Maya must recover stolen Seeds, repair the
+Engine and decide who controls the island's
+future.
+Unlock / state All Seeds; ending selection;
+post-game.
+GENERATED STAGE CONCEPT  /  NOT GAMEPLAY FOOTAGE
+34
+The World Is Breaking
+Cross moving gear platforms; avoid warned water surges, use grapple anchors and fictional
+spear socket to hold a gate. Reach chamber with Leena's live guidance.
+Done: Access to Rourke platform established.
+35
+The Last Stand
+Three fictional nonlethal environmental boss phases: survive platform hazards, operate
+water-control levers, align Keeper mirror and recover the stolen Seeds. Pico reveals a route and
+Shadow provides a distraction if flags set.
+Done: Boss defeated; Root and Sky returned; all three Seeds owned.
+36
+The Final Choice
+Insert Root, Flame, Sky with individual animations, read ending eligibility, select an available
+ending and confirm. Show consequences, epilogue, credits and Continue Exploring.
+Done: Ending snapshot written exactly once; post-game mode unlocked.
+Checkpoint: Pre-boss shrine and pre-choice shrine; autosave finale. Discovery: Inside accessible
+stopped great gear alcove: Mural 8.
+VOICED CINEMATIC → NEXT LOCATION
+Final cutscene shows the chosen outcome and six-month epilogue with actual saved wildlife. Unlock
+post-game revisits from a physical sanctuary map.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+17 / 32
+WHAT THE USER WANTS TO SEE
+The visual quality contract
+Reject the prototype look
+Use the supplied issue screenshot as a regression case, not a target. No primitive animal
+models, repetitive crossed sticks for cages, cardboard-looking foliage, unsupported rope, flat
+ground under climbing, or rocks launched from empty sky. Do not hide bad assets with fog,
+excessive blur or darkness.
+Environment and asset quality
+Use original or verified licensed rigged GLB/glTF human and species-specific animals,
+coherent physical scale, PBR albedo/normal/roughness/AO textures, terrain heightfields or
+sculpted meshes, irregular roots, bark, moss, leaf litter, debris, shoreline transitions and real
+rock ledges. Use 2K close assets where reasonable; lower mipmaps and LOD at distance.
+Lighting and atmosphere
+Light per scene with HDR/environment, directional sun, contact shadows, plausible shadow
+bias, AO, restrained bloom, color grading and ACES-style tone mapping. Add volumetric-style
+shafts and depth fog only as performance permits. Water needs current cues, shore foam,
+splashes, reflections/refraction approximations, wet surfaces and rain effects.
+Animation pipeline
+Use properly rigged assets and verified animation clips. Retarget to consistent skeletons,
+blend locomotion, turn, crouch, jumps, climb, swim, rope, tool, rescue and hit/retreat states.
+Foot placement and hands must track actual contact geometry; idle breathing and gaze add
+life.
+Performance and accessibility
+Separate level bundles, KTX2/Basis where supported, mesh compression, instancing, culling,
+LOD, bounded particles, shader warm-up, disposal and shadow budgets.
+Low/Medium/High/Ultra; record measured FPS, GPU/CPU, device and resolution. Target 60
+FPS at 1080p Medium on an explicitly stated mid-range desktop, not an unconditional
+promise.
+Evidence
+Capture daylight and night third-person shots at matching viewpoints before/after. Visual QA
+must inspect character, cage, cliff, rocks and tools at close range and during interaction;
+build success alone is insufficient.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+18 / 32
+PHYSICS + CHARACTER CONTACT
+Traversal: swing and grapple
+Physical environment first
+Design a start ledge, visible anchor, clear swing envelope, reachable landing or recovery
+ledge and believable cliff geometry. Add anchor ID, collider, rope rest length, allowed tool,
+valid approach and receiving ledge. Only a ray hit on valid geometry/anchor can attach.
+Reject empty sky, weak props, obstructed trajectory and impossible reach.
+Rope simulation
+Use fixed-step physics with a constrained pendulum or stable segmented constraint solver;
+render rope from actual solver positions. While loaded it is taut; slack has sag. Apply gravity,
+momentum, tension and damping, solve collision against world and avoid extreme
+stretching. Anchor survives streaming and is cleared on detach; check multiple frame rates.
+State machine and input
+grounded → targeting → cast/attach → grab → swing/climb → release → airborne → ledge
+catch/land/fall. Water, stamina, a blocked line, missed jump or unsafe anchor can alter
+outcome. Let player control pumping, release and recovery; don't run a scripted invisible
+elevator.
+Hand, feet and body
+Rig two hand targets at real spaced rope grip points; solve IK with elbow constraints; blend
+reach, grip, body swing, climbing, release and landing clips. Root follows constrained
+physics, not two conflicting motion controllers. Feet brace on rock only when wall is within
+reach; dangling legs respond to momentum. Use contact tests and collision checks for hips
+and backpack.
+Camera and audio
+Collision-aware camera frames anchor, Maya and landing when useful, damped follow with
+subtle field-of-view change; never hide missing geometry. Rope strain/friction, buckle, wind,
+breathing, landing and impact are event-driven positional audio. Add reduce-motion setting.
+Pass/fail
+Test valid/invalid anchor, moving and static swing, release at varied angles, blocked path,
+ledge recovery, stamina depletion, landing and death restore. Record side/front/rear footage;
+hands must stay on rope, anchor visible, no clipping and no body teleport.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+19 / 32
+ROUTES THAT PHYSICALLY EXIST
+Traversal: cliffs, zipline and bridges
+Climbing and rappelling
+Model real handholds, footholds, cracks and protrusions; mark climbable surface normals
+and ledge clearance. Enter only at reachable hold; use weighted IK targets validated by
+collision and reachable limbs. Rappel from visible structural anchor with rope tension and
+feet bracing on rock; descend under control, pause at ledges, dismount onto actual ground.
+Zipline
+Both ends are visible and attached to robust structural platforms. Model cable sag,
+pulley/harness and body pose; use a constrained path with acceleration and friction. Camera
+communicates height without losing view. Audible wind and pulley follow movement; landing
+has physical clearance, slowdown and recovery. No floating cable endpoint or dismount over
+void.
+Suspension bridges
+Create planks, ropes/cables, handrails and end supports based on real gorge width. Use
+supported spans, colliders and plausible plank motion. When a warned segment breaks,
+transfer to simulated debris with valid source; allow ledge catch, retreat, grapple recovery or
+alternate route.
+Hazard combinations
+Use wind gusts, rain, wet grip and stamina with fair cues. Combine only when each can be
+read and avoided. Checkpoint before difficult traversal; preserve unlocked tools, not midair
+failed positions.
+Acceptance criteria
+Actual rock under each climb, hands/feet contact in frame, both zipline supports visible,
+bridge supports and deck alignment valid. Test climbing down/up, cancel, edge catch, zipline
+start/stop, broken bridge, rescue path, camera obstruction, slow machine and checkpoint.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+20 / 32
+VISIBLE CAUSE → WARNING → CONSEQUENCE
+Rockfalls and reactive objects
+Build the source
+Design a fractured overhang, erosion seam or unstable boulder visibly present before
+activation; source collision and props share IDs. Show initial small chips, cracks, dust and a
+directional rumble. Do not create a rockfall in an otherwise empty sky.
+Simulation
+At trigger detach actual source stones, convert to rigid bodies, give realistic gravity/angular
+motion, terrain collision, bounce and rolling. Limit active bodies; settle debris or keep it as a
+physical obstruction; dust follows contact points, not random particles. Reset failed
+checkpoint consistently.
+Player agency
+Offer visible cover, retreat route, timed dodge and an optional existing fictional safety
+deflector or pre-crossing engineering puzzle. Only redirect future debris through plausible
+supports. A giant moving rock is not stoppable by hand; do not add magical shield or instant
+deletion.
+Other tools
+Knife: cut only accessible tagged rope/vine/net; animate cutting, sever endpoint and
+dependent physical object. Torch: real dynamic light, smoke, visual ignition, weather/water
+reaction and wildlife deterrence. Sling: visible projectile with collision, feedback and suitable
+target. Spear: defensive animation and purpose-built fictional gear sockets. Grapple:
+validated physical anchors.
+QA
+Test warning at every approach, avoidability, source separation, impact positions and
+persisted blockers. No forced lethal impact immediately after a cutscene; camera must keep
+hazards visible. Test low FPS, reload and trigger idempotency.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+21 / 32
+LIVING ANIMALS, REAL ENCLOSURES
+Wildlife rescue and AI
+Enclosure geometry
+Species-appropriate reinforced steel cage with complete roof, floor, side bars, functional
+door, actual hinge/sliding rail, chain/latch and padlock; timber crate has reinforced panels,
+ventilation and proper doorway; aviary has chain-link/roof and vestibule; rope net is attached
+to grounded supports. Add bolts, welds, rust, food/water and bedding when appropriate.
+Verify all surfaces contain the animal.
+Rescue state machine
+discovered → assessed → area secure → unlocked → door open → route clear → released →
+refuge reached. Injured animals require abstract treatment with non-graphic animation, not
+real-world veterinary instruction. Use visible player interaction, lock click, hinge motion, cage
+collider updates, frightened hesitation and animal-specific path to refuge. If exit blocked,
+show guidance and keep it recoverable. No teleport, cage vanish or duplicate rewards.
+Wildlife behaviours
+Use habitat territory, perception and navmesh/steering; idle, patrol, alert, warn, attack,
+retreat, recover. Fictional Ash Wolves howl and growl with directional cues, circle, give
+space, retreat from flame; jaguar stalks through vegetation, growls/pounces with readable
+tell; crocodile creates ripples and raft collisions; snake hisses and strikes only when
+threatened. Birds and monkeys forage, flee or warn. Respect no-gore presentation.
+Human opponents and companions
+Rourke's fictional guards have patrol, perception, investigation, alert and recovery;
+alternatives to combat remain viable. Pico signals secrets and warns; Shadow helps once at
+the finale if her cub is safe, remains a wild animal rather than a pet. Rescue flags change
+scenes and conditional assistance.
+Tests
+Each cage remains collidable while locked; opening changes only its door collision; animal
+cannot exit via bars or clip. Test path blocked, frightened animal, re-enter stage, partial
+rescue, optional rescue, save/reload and final count.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+22 / 32
+STORY MUST MOVE THE PLAYER
+Cinematics, voices and sound
+Mission transitions
+Use data-driven timelines: complete objective → commit progress/safe checkpoint → 20–60
+second stage transition → show discovery and next destination → preload next scene →
+chapter title → spawn at matching entrance → restore control. Secondary mission intros can
+be shorter voiced 5–15 second moments. Each must explain WHY and WHERE. Avoid
+disconnected teleportation.
+Animated sequences
+Use original camera paths with animated character rigs, look-at, lip-sync approximation if
+supported, environmental reveal, timed subtitle and audio cues. Pre-render approved video
+only if feasible; in-engine animated version is required and must be playable offline. Intro,
+major rescues, Leena's confession, seed discoveries, boss and all endings need cinematic
+treatment. Skip/complete write identical state exactly once.
+Voice guide
+Maya: young adult South Asian explorer, curious then determined. Leena: older calm mentor,
+remorseful. Rourke: composed and controlling. Record or generate original licensed
+dialogue; avoid imitating real actors. Include captions, speaker tags, timing and transcripts;
+speech synthesis only documented fallback.
+Audio implementation
+Howler or existing audio engine: spatial position, attenuation/occlusion approximation, scene
+ambience, cave reverb, surface footsteps, rope, cage clicks/creaks, water, rockfall rumble.
+Wolf howl distant, growl before warning, snarl at attack; match sounds to animation events.
+No random roar loops disconnected from AI.
+Music and assets
+Original or appropriately licensed calm, tension, combat and rescue stems; adaptive
+crossfade, ending theme variation and optional trailer. No copied franchise music. Track
+source/licence for every clip; per-group sliders, mute and subtitle accessibility. Confirm
+browser gesture unlock, pause, scene unload and reload behaviour.
+Tests
+Capture transition with audible dialogue, subtitles and destination; skip at start/middle/end;
+reload at transition boundary. Test sound left/right positional direction, different distances,
+mute, subtitles, paused game and interrupted rescue.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+23 / 32
+PLAYER CONTROL + NAVIGATION
+Game systems and UI
+Core stack
+Preserve React + TypeScript + Vite + Three.js/R3F/drei, Rapier, Zustand, postprocessing,
+Howler and SQLite WASM/OPFS worker where present. Inspect package.json and actual
+architecture; adapt compatible versions rather than blindly reinstall. Maintain build/run
+commands and browser support.
+Movement and controls
+WASD movement, mouse camera, wheel zoom, Shift sprint, Space jump/climb, C crouch, E
+interact, left attack, right aim/target, Q dodge, 1–5 knife/torch/sling/grapple/spear, Tab
+journal, M map, Esc pause. Remappable controls and accessible interaction cues.
+Health/stamina; optional hunger/thirst and basic original crafting recipes, never forced
+excessive grind.
+HUD
+Bottom-left circular camera-relative minimap with rotating terrain, player arrow and cardinal
+marker; objective icon clamped to rim when beyond range; distinct danger, shrine, animals,
+hazards and discoveries. Health/stamina arcs remain unclipped, scale for viewport. Full map
+shows fog-of-war and explorable routes; journal shows active objective, hints, prior mission
+recaps, murals and ending prerequisites.
+Campaign architecture
+Stable stageId/missionId/objectiveId; explicit prerequisites, completion event predicate,
+checkpoint, onEnter/onExit, failure recovery, cinematicId, spawn/exit anchor and reward.
+Data-driven state graph with idempotent event application and stage resource disposal.
+Sizeable distinct scenes, not one shared map or marker-only levels.
+Difficulty
+Use mixed hazard timing, route selection, multi-step puzzles, stealth, survival and rescue
+conditions. Scale warning windows and resources for accessibility; don't simply inflate health
+or replicate enemies. Recovery path after failed jump/puzzle. Every objective visibly changes
+the world or advances narrative.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+24 / 32
+RESUME ≠ DEATH RECOVERY
+SQLite saves and migration
+Persist real SQLite
+Use SQLite WASM in a Web Worker with OPFS where supported. Explicit tables:
+schema_version, save_slot, player_state, inventory, objective_progress, animal_rescue,
+world_state, story_choices, discoveries, checkpoint, settings, ending_snapshot. Preserve
+stable IDs and schema migration; no silent localStorage substitution. If browser lacks OPFS,
+document a supported export/import persistence alternative and warn clearly.
+Transaction contract
+Three slots; atomic progress + reward + inventory + animal state + world change. Store
+separate current resume snapshot and last safe checkpoint; avoid storing unsafe airborne
+state as death checkpoint. Autosave after mission/stage completion and cinematic skip,
+manual save at shrine. Slot metadata shows stage, objective, play time and date.
+Restore and consistency
+On death load safe checkpoint, rebuild stage and physical world, restore appropriate
+health/resources, objective state and companion flags. Closing/reopening resumes current
+safe resume snapshot. On transition and ending, make event IDs unique and idempotent;
+save before unloading scene.
+Migration
+Inspect actual schema, back up before migration; map eight original stages and completed
+objectives conservatively to new IDs. Preserve existing inventory and discoveries; explicitly
+label unsupported progress rather than guessing. Never overwrite unrelated slots.
+Acceptance
+Fresh slot, existing save migration, refresh twice, death recovery, mid-cinematic skip, full
+stage exit, duplicate-event guard, export valid SQLite header, import into another slot,
+malformed backup rejected without changes, missing OPFS handling, storage quota failure
+and ending snapshot integrity. Record test outputs.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+25 / 32
+THE FINAL GOAL HAS CONSEQUENCES
+Endings and six-month epilogue
+Eligibility (explicit new design)
+Every ending requires all 36 main missions, three Seeds and final confrontation completed.
+Core rescue IDs: Pico, deer, bird, monkey, Shadow cub, stronghold animal A/B (7 total); main
+missions ensure these seven complete. Restoration flags: VILLAGE_GATE (required),
+RESTORE_DEFLECTOR, RESTORE_VENT, RESTORE_COOLING (optional). Full restoration
+requires all 4; Nature Reborn requires 8 murals, 7 core rescues and all 4 restoration flags.
+Show eligibility and exact missing items in journal before choice.
+A — The Guardian
+Restore only when all four restoration flags complete: rivers run seaward; native habitats
+recover. Maya becomes an island guardian, Leena starts a rehabilitation program. If
+insufficient restoration, clearly offer Cost of Survival instead and allow backtracking before
+choice.
+B — The Sacrifice
+Seal the Engine, available regardless of optional restoration. Surviving wildlife relocates to
+high ground and the old valley becomes a lake. Maya and Leena leave with records; their
+choice preserves lives but loses part of Keeper history.
+C — Nature Reborn (secret)
+Available only with full prerequisites: return Seeds to nature, Engine grows into a living tree,
+channels regain balance, rescued animals flourish. Do not unlock by merely viewing
+cutscene or replaying objective.
+D — The Cost of Survival
+Available when restoration incomplete: stabilize the Engine but show permanent damage in
+un-restored regions; Maya commits to rebuilding. Distinct selectable outcome with warning.
+Do not arbitrarily override a chosen ending.
+Epilogue and play
+Six months later show actual rescued animals and flag-dependent villages; Leena: 'We came
+here to discover a lost world.' Maya: 'No. We came here to learn how to protect one.' Show
+Shadow and grown cub at a distance, Pico, credits, summary and Continue Exploring.
+Post-game revisits for remaining optional rescues and murals; immutable original ending
+snapshot, separate post-game state.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+SHARED SYSTEMS
+26 / 32
+EVIDENCE BEFORE COMPLETION
+Testing and release gates
+Gameplay coverage
+Run production build, type checks and project tests. Manual and automated browser
+playthrough from New Game through all 36 missions; actual input, not direct quest state
+mutation. Test each alternative, tool, rescue, mural count, all endings with gated/ungated
+cases and post-game scene changes.
+Visual quality gate
+Save per-stage screenshots with consistent naming; record traversal, cage release, wolf
+attack cues, rockfall detachment and mission transition as video. Inspect geometry,
+materials, character proportions, animation contact, anchors, terrain, collider alignment, UI
+legibility and temporal behaviour. Reject render placeholders even if logic tests pass.
+Physics and reliability
+Fixed-step integration; test 30/60/unlocked FPS, interrupted interactions, camera clipping,
+obstacle collision, dynamic door boundaries, hazard resets, failed traversal, checkpoint and
+refresh. No console errors or unhandled promise rejection on normal run.
+Performance report
+Measure FPS/frame time, level load time, memory/resource growth, asset size and tested
+graphics settings/hardware. Profile bottlenecks; prioritize stable gameplay over expensive
+effects. If 60 FPS target not met, document measurements and optimization work.
+Deliverables
+Runnable project and lockfile; README with npm install/ npm run dev / npm run build,
+controls, graphics settings, save migration; updated STORY.md, objective dependency
+manifest, asset licence manifest, test/QA report, screenshots/videos, supported browser and
+known gaps. Optional trailer separate from mandatory game cinematics.
+Definition of done
+Every mission and ending playable, every critical screenshot issue corrected, actual physics
+and animations recorded, SQLite tests pass, production build successful. Report failed or
+untested criteria explicitly. Never claim full AAA equivalence, production readiness or game
+completion without evidence.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+VISUAL ACCEPTANCE ATLAS
+27 / 32
+EMBEDDED ORIGINAL CONCEPT ART
+Traversal and physical structures
+Match the physical relationships, natural scale and finish. Do not copy existing game assets or treat
+conceptual images as tested gameplay.
+Anchored swing — Visible support, loaded rope,
+believable grip.
+Cliff contact — Actual rock holds, body supported, rope
+attached.
+Zipline — Both structural supports and pulley/harness.
+Rockfall — Fractured source, dust, terrain and cover.
+Steel cage — Complete bars, roof, floor, door and lock.
+Bridge — Anchored cables, planks, supports and
+destination.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+VISUAL ACCEPTANCE ATLAS
+28 / 32
+EMBEDDED ORIGINAL CONCEPT ART
+Story, interaction and natural world
+Match the physical relationships, natural scale and finish. Do not copy existing game assets or treat
+conceptual images as tested gameplay.
+Radio scene — Character emotion, map, real destination.
+Knife interaction — Taut attached net, visible hand/tool
+contact.
+Wildlife — Natural anatomy, places to hide and retreat.
+Jungle rendering — Rain, roots, rock, grounded plants.
+Epilogue — Leena, Maya and rehabilitation sanctuary.
+Nature Reborn — Tree, waterfalls and revived wildlife.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CINEMATIC DIRECTOR SHEET
+29 / 32
+CUTSCENE CUE SHEET  /  ACT I
+Voiced transition storyboard
+Use animated characters, camera motion, actual scene assets, subtitles and original voices. Target
+20–60 seconds for major stage transitions; skip preserves identical state.
+Opening / 1 → 2
+Shot: Storm: close-up radio and cabin; Maya wakes on beach, wide shot of uphill waterfall. At beacon, track
+flare through forest to a visible survey route.
+Dialogue: LEENA: 'Maya, don't come. The river is climbing.' MAYA: 'Someone answered. I have to find them.'
+Gameplay handoff: Control returns at forest trail; knife and radio stay in inventory.
+2 → 3
+Shot: Pico climbs to ridge. Maya follows gaze; push camera past branches to floodlights, cages and generator;
+animals call from the real compound.
+Dialogue: MAYA: 'Those aren't research tents. They're cages.'
+Gameplay handoff: Spawn on same ridge approach; objective: observe the holding camp.
+3 → 4
+Shot: Deer and birds reach refuge, Maya reads ledger in shelter; insert of village map and aerial reveal of stilt
+houses.
+Dialogue: MAYA: 'The last shipment went through the village. Leena was there.'
+Gameplay handoff: Animals persisted, ledger unlocked; village entrance trail.
+4 → 5
+Shot: Water gate opens with animated wheel and falling water; flashback of Keeper mechanism; track channel
+to riverbank.
+Dialogue: LEENA (recording): 'Leaf, river, sky. The Keepers knew a balance we forgot.'
+Gameplay handoff: Verse and sling saved; raft remains at physical river entrance.
+5 → 6
+Shot: Land on opposite riverbank; show broken lower trail, map insert and tilt up to cable towers, falling dust
+from actual cliff.
+Dialogue: MAYA: 'The lower road is buried. The cable station is our way up.'
+Gameplay handoff: Spawn at opposite bank under mountain access; grapple retained.
+6 → 7
+Shot: Cable cabin docks in rain; show structurally supported platform and cave mouth. Green pulse reveals
+underground roots.
+Dialogue: MAYA: 'The signal is coming from inside the mountain.'
+Gameplay handoff: Hand control back on platform, before rope descent; save.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+CINEMATIC DIRECTOR SHEET
+30 / 32
+CUTSCENE CUE SHEET  /  ACT II
+Voiced transition storyboard
+Use animated characters, camera motion, actual scene assets, subtitles and original voices. Target
+20–60 seconds for major stage transitions; skip preserves identical state.
+7 → 8
+Shot: Maya emerges carrying Root; leaves unfurl. Rourke hears radio interference; Maya spots hunter tracks
+leading to cliffs.
+Dialogue: ROURKE: 'She has one of them. Do not let her reach the sanctuary.'
+Gameplay handoff: Root ownership and changed cave state committed.
+8 → 9
+Shot: Stand back as cub exits cage; Shadow approaches, reunites, then withdraws into forest. Maya finds
+hunter map pointing to mountain shrine.
+Dialogue: MAYA: 'Go on. You're safe now.'
+Gameplay handoff: Cub refuge confirmed, trust flag only after genuine release.
+9 → 10
+Shot: Sky relic recovered; camera follows zipline descent to supported tower. Radio crackles, reveals
+stronghold lights and water tank.
+Dialogue: LEENA: 'I'm at his research compound. I can see the river.'
+Gameplay handoff: Sky Seed retained; stronghold approach on map.
+10 → 11
+Shot: Leena confession and Rourke confrontation; visibly show Seed transfer once; they escape toward stable
+geothermal passage.
+Dialogue: LEENA: 'I brought him here. I thought he wanted to save this place.' MAYA: 'Then help me put it
+right.'
+Gameplay handoff: Leena and animals safe; ownership reflects theft; temple exit.
+11 → 12
+Shot: Maya holds Flame Seed; quake. Cut among damaged village, gorge, safe wildlife and rising water; Leena
+reveals the entrance to Engine.
+Dialogue: LEENA: 'The Heart is starving. If it wakes now, the whole valley will be lost.'
+Gameplay handoff: Flame owned; emergency phase enabled; spawn at Engine stairs.
+12 / Epilogue
+Shot: Insert each Seed with distinct sound and animation, show selection outcome, then six months later visit
+real affected places and rescued wildlife.
+Dialogue: LEENA: 'We came here to discover a lost world.' MAYA: 'No. We came here to learn how to protect
+one.'
+Gameplay handoff: Ending snapshot saved once. Fade to stats, credits and Continue Exploring.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+PLATFORM-SPECIFIC AGENT WORKFLOW
+31 / 32
+WORKSPACE EXECUTION
+Runbook for OpenAI Codex
+Run the following in the existing repository; use the environment and tools actually available.
+1. Repository discovery
+Read AGENTS.md and nearest project instructions, inspect git status and existing changes,
+package.json, lockfile, STORY.md and test commands. Do not overwrite user work. Run the
+baseline build/tests and log real outputs; inspect scenes and SQLite schema before
+refactoring.
+2. Plan in repo
+Create/update STORY.md, a mission dependency manifest with stable IDs, an asset manifest
+and a QA matrix. Use project-native conventions; add types and migrations rather than
+duplicate architecture. Track each slice and its test evidence so another run can continue
+after a limit.
+3. Implement and test actual code
+Use small coherent diffs, fixed-step Rapier integration and a data-driven campaign graph.
+Start with real vertical slice; run package scripts after changes. Use actual browser,
+screenshots, recordings and event traces, not just simulated completion or direct state
+mutation.
+4. Save and inspect
+Review git diff; ensure unrelated user files untouched. Verify every stage transition, all rescue
+branches and checkpoint persistence; measure frame timing. If assets cannot be obtained,
+mark fallback explicitly and do not call placeholders finished. Use original/licensed assets
+only.
+5. Final response and deliverables
+Report files changed, launch commands, exact tests and outcomes, FPS/hardware, licence
+manifest and known limitations. Preserve runnable checkpoint and next task if a genuine
+blocker occurs. Do not claim the model name or tools grant capabilities that are not actually
+available.
+Start command: Read this entire PDF, inspect the existing Jungle Quest repository and implement the
+complete campaign overhaul. Use the embedded concept images as visual acceptance targets.
+Perform actual code changes, verify every stage and deliver the runnable game; do not return only a
+plan.
+
+JUNGLE QUEST  /  THE HEART OF THE WILDERNESS
+OPENAI CODEX
+EXECUTION AND SIGN-OFF
+32 / 32
+START DEVELOPMENT NOW
+Implementation checklist
+Milestone 0 — inspect and protect baseline
+Record actual architecture, git baseline, existing stage/save IDs, asset licences, current screenshots
+and build results. Save a regression matrix; no destructive reset. Identify performance and rendering
+root causes from source, not screenshot guesses.
+Milestone 1 — vertical slice
+Implement realistic Maya rig + physical rope constraint + valid anchor + rockfall source/cover +
+complete cage rescue + voiced scene transition + save/reload. Compare against atlas. Do not ship
+primitive placeholders as final.
+Milestones 2–5 — campaign batches
+Build stages 1–3, 4–6, 7–9, 10–12 sequentially. For each: distinct scene, 3 missions, real geometry,
+interactions, audio, checkpoint, cinematic, completion conditions, proof of playable path. Run focused
+tests after every slice.
+Milestone 6 — endings and polish
+Verify all ending eligibility combinations, 6-month epilogue, post-game, repeat reload, migrated saves,
+performance settings, audio mix and accessibility. Record actual frame times, hardware and browser.
+Milestone 7 — delivery
+Run build and tests, then manual browser verification. Provide README, STORY.md, mission data, asset
+manifest, QA report, recorded proof, known limitations and runnable project. If a feature is incomplete,
+list exact gap and practical next step.
+Instruction to agent
+Begin by inspecting the existing codebase and implementation evidence. Plan briefly, then do the
+actual development. Do not stop until the complete playable campaign and its visual/functional gates
+are satisfied, or a real blocker is documented. Preserve user changes and working save data.
+Reference provenance: based on the user’s earlier Jungle Quest master prompt, original game brief, quality PDF,
+development history and screenshot. All 24 illustration panels are newly generated original visual concepts for this
+document. The earlier chat search images were not exported. This specification is not a completed game and is not a
+real-world climbing/safety guide.
